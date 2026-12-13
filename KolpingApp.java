@@ -1,14 +1,6 @@
-// ============================================================
-// Projeto Integrador ADS I - FATEC
-// Protótipo desktop - Comunidade Kolping da Aldeia de Carapicuíba
-// Telas 1 a 10, usando o pacote JOptionPane (Java básico)
-// ============================================================
-
 import javax.swing.JOptionPane;
 
 public class KolpingApp {
-
-    // ---------- Dados da instituição (constantes) ----------
 
     static final String ENDERECO = "R. do Cabo, 20 - Jardim Leonor";
     static final String CEP = "06340-050";
@@ -16,25 +8,17 @@ public class KolpingApp {
     static final String TELEFONE = "(11) 4186 3730";
     static final String EMAIL = "ckaldeiacarapicuiba@ig.com.br";
     static final String CONTATO = "Wagner Carneiro de Santana";
-    static final String SITE_MATRIZ = "https://www.kolping.org.br"; // conferir o endereço oficial
+    static final String SITE_MATRIZ = "https://www.kolping.org.br";
 
     static final int TAMANHO_MINIMO_SENHA = 6;
-
-    // ---------- Dados guardados enquanto o programa está aberto ----------
 
     static boolean logado = false;
     static String emailCadastrado = "";
     static String senhaCadastrada = "";
 
-    // ---------- Programa principal ----------
-
     public static void main(String[] args) {
         telaHome();
     }
-
-    // ============================================================
-    // TELA 1 - HOME (menu principal)
-    // ============================================================
 
     static void telaHome() {
         String opcao = "";
@@ -56,7 +40,6 @@ public class KolpingApp {
 
             opcao = perguntar(texto);
 
-            // Se o usuário fechar a janela ou clicar em Cancelar, encerra
             if (opcao == null) {
                 opcao = "0";
             }
@@ -111,10 +94,6 @@ public class KolpingApp {
         JOptionPane.showMessageDialog(null, "Aguardamos sua visita.");
     }
 
-    // ============================================================
-    // TELA 2 - INSTITUCIONAL
-    // ============================================================
-
     static void telaInstitucional() {
         JOptionPane.showMessageDialog(null, "INSTITUCIONAL\n\n"
                 + "Sobre nós\n"
@@ -130,10 +109,6 @@ public class KolpingApp {
             telaDoacao();
         }
     }
-
-    // ============================================================
-    // TELA 3 - SOBRE A KOLPING
-    // ============================================================
 
     static void telaSobre() {
         JOptionPane.showMessageDialog(null, "SOBRE A KOLPING\n\n"
@@ -159,10 +134,6 @@ public class KolpingApp {
             telaDoacao();
         }
     }
-
-    // ============================================================
-    // TELA 4 - CURSOS E PROGRAMAS
-    // ============================================================
 
     static void telaCursos() {
         String opcao = "";
@@ -190,7 +161,6 @@ public class KolpingApp {
         }
     }
 
-    // Mostra os dados de um curso
     static void mostrarCurso(String numero) {
         JOptionPane.showMessageDialog(null, "OPÇÃO " + numero + "\n\n"
                 + "Nome do curso ou programa: a definir\n"
@@ -198,11 +168,6 @@ public class KolpingApp {
                 + "Faixa etária: a definir\n"
                 + "Turnos: a definir");
     }
-
-    // ============================================================
-    // TELA 5 - UNIDADES E CONTATO
-    // (o mapa do wireframe foi substituído por uma tela de texto)
-    // ============================================================
 
     static void telaUnidades() {
         String opcao = "";
@@ -236,10 +201,6 @@ public class KolpingApp {
         }
     }
 
-    // ============================================================
-    // TELA 6 - BLOG INSTITUCIONAL
-    // ============================================================
-
     static void telaBlog() {
         JOptionPane.showMessageDialog(null, "BLOG INSTITUCIONAL\n\n"
                 + "Post em destaque\n"
@@ -252,10 +213,6 @@ public class KolpingApp {
                 + "Próximos eventos: a definir");
     }
 
-    // ============================================================
-    // TELA 7 - TRABALHE CONOSCO
-    // ============================================================
-
     static void telaTrabalheConosco() {
         JOptionPane.showMessageDialog(null, "TRABALHE CONOSCO\n\n"
                 + "Preencha o formulário para fazer parte da\n"
@@ -266,7 +223,6 @@ public class KolpingApp {
         String area = lerCampo("Área de interesse:");
         String curriculo = lerCampo("Currículo (digite o nome do arquivo, ex.: curriculo.pdf):");
 
-        // Validação: vamos juntando os erros em um texto
         String erros = "";
 
         if (nome.isEmpty()) {
@@ -292,7 +248,7 @@ public class KolpingApp {
 
         if (!erros.isEmpty()) {
             JOptionPane.showMessageDialog(null, "Corrija os campos:\n\n" + erros);
-            return; // volta para a Home
+            return;
         }
 
         JOptionPane.showMessageDialog(null, "Candidatura enviada com sucesso!\n\n"
@@ -301,10 +257,6 @@ public class KolpingApp {
                 + "Área de interesse: " + area + "\n"
                 + "Currículo: " + curriculo);
     }
-
-    // ============================================================
-    // TELA 8 - FALE CONOSCO
-    // ============================================================
 
     static void telaFaleConosco() {
         JOptionPane.showMessageDialog(null, "FALE CONOSCO\n\n"
@@ -346,12 +298,8 @@ public class KolpingApp {
         JOptionPane.showMessageDialog(null, "Mensagem enviada! Entraremos em contato em breve.");
     }
 
-    // ============================================================
-    // TELA 9 - LOGIN / CADASTRO
-    // ============================================================
-
     static void telaLogin() {
-        // Se já está autenticado, volta para a Home
+
         if (logado) {
             JOptionPane.showMessageDialog(null, "Você já está autenticado.");
             return;
@@ -389,7 +337,6 @@ public class KolpingApp {
         }
     }
 
-    // Formulário de login
     static void entrar() {
         String login = lerCampo("Nome de usuário ou e-mail:");
         String senha = lerCampo("Senha:");
@@ -409,7 +356,6 @@ public class KolpingApp {
             return;
         }
 
-        // Para comparar textos em Java usamos equals (e não ==)
         if (login.equals(emailCadastrado) && senha.equals(senhaCadastrada)) {
             logado = true;
 
@@ -423,7 +369,6 @@ public class KolpingApp {
         }
     }
 
-    // Formulário de cadastro
     static void cadastrar() {
         String email = lerCampo("Endereço de e-mail:");
         String senha = lerCampo("Senha:");
@@ -452,11 +397,10 @@ public class KolpingApp {
 
         emailCadastrado = email;
         senhaCadastrada = senha;
-        logado = true; // autentica automaticamente
+        logado = true;
         JOptionPane.showMessageDialog(null, "Conta criada com sucesso!");
     }
 
-    // Link extra "Perdeu sua senha?"
     static void recuperarSenha() {
         String email = lerCampo("Digite seu e-mail:");
 
@@ -468,11 +412,6 @@ public class KolpingApp {
         JOptionPane.showMessageDialog(null, "Se o e-mail existir, enviaremos um link de redefinição.");
     }
 
-    // ============================================================
-    // TELA 10 - DOAÇÃO
-    // (conteúdo ainda a definir pelo grupo)
-    // ============================================================
-
     static void telaDoacao() {
         JOptionPane.showMessageDialog(null, "DOAÇÃO\n\n"
                 + "Contribua com a Comunidade Kolping da Aldeia de Carapicuíba.\n\n"
@@ -480,16 +419,10 @@ public class KolpingApp {
                 + "Dúvidas: " + TELEFONE + " | " + EMAIL);
     }
 
-    // ============================================================
-    // FUNÇÕES AUXILIARES (usadas por várias telas)
-    // ============================================================
-
-    // Mostra uma pergunta e devolve o texto digitado (null se o usuário cancelar)
     static String perguntar(String texto) {
         return JOptionPane.showInputDialog(texto);
     }
 
-    // Lê um campo de formulário; se o usuário cancelar, devolve texto vazio
     static String lerCampo(String rotulo) {
         String valor = JOptionPane.showInputDialog(rotulo);
 
@@ -500,7 +433,6 @@ public class KolpingApp {
         return valor.trim();
     }
 
-    // Pergunta Sim/Não e devolve true se o usuário clicar em Sim
     static boolean confirmar(String mensagem) {
         int resposta = JOptionPane.showConfirmDialog(null, mensagem, "Kolping",
                 JOptionPane.YES_NO_OPTION);
@@ -508,7 +440,6 @@ public class KolpingApp {
         return resposta == JOptionPane.YES_OPTION;
     }
 
-    // Validação simples de e-mail: precisa de texto antes do @ e de um ponto depois dele
     static boolean emailValido(String email) {
         int arroba = email.indexOf("@");
         int ponto = email.lastIndexOf(".");

@@ -1,6 +1,3 @@
-//tela Home utilizando o pacote JOptionPane
-//importa o pacote JOptionPane e Scanner para entrada de dados
-
 import javax.swing.JOptionPane;
 import java.util.Scanner;
 
@@ -8,7 +5,6 @@ public class tela01 {
     public static void main(String[] args){
         Home();
     }
-//Menus 
 
     private static void telaInstitucional() {
         JOptionPane.showMessageDialog(null, "Tela Institucional");
@@ -16,45 +12,41 @@ public class tela01 {
 
     private static void telaSobre() {
         JOptionPane.showMessageDialog(null, "Tela Sobre a Kolping");
-    } 
+    }
 
     private static void telaCursos() {
         JOptionPane.showMessageDialog(null, "Tela Cursos e Programas");
-} 
+}
     private static void telaUnidades() {
         JOptionPane.showMessageDialog(null, "Tela Unidades e Contato");
-    } 
+    }
 
     private static void telaBlog() {
         JOptionPane.showMessageDialog(null, "Tela Blog Institucional");
-    } 
+    }
 
     private static void telaTrabalhe() {
         JOptionPane.showMessageDialog(null, "Tela Trabalhe Conosco");
-    } 
+    }
 
     private static void telaFale() {
         JOptionPane.showMessageDialog(null, "Tela Fale Conosco");
-    } 
+    }
 
     private static void telaLogin() {
         JOptionPane.showMessageDialog(null, "Tela Login");
-    } 
+    }
 
     private static void telaDigite() {
         JOptionPane.showMessageDialog(null, "Tela Doação");
-    } 
-    
-    private static void Home() {
+    }
 
-    //introdução das variáveis String disponíveis
+    private static void Home() {
 
         String opcao = "";
 
         while (!opcao.equals("0")){
             String texto = "KOLPING - Aldeia de Carapicuíba\n";
-
-            //opções de tela, não tenho certeza e a formtação está correta então usei o Copilot 
 
             String endereco = "Rua Exemplo, 123";
             String cidade = "Carapicuíba";
@@ -74,19 +66,17 @@ public class tela01 {
                     + "9 - Login\n"
                     + "10 - Doação\n"
                     + "0 - Sair\n"
-                    
+
                     + "Digite o número da opção:";
 
             opcao = JOptionPane.showInputDialog(texto);
-            //condições para as entradas do usuário
 
             if (opcao == null) {
-                //encerramento pelo usuário
+
                 opcao = "0";
             }
 
             opcao = opcao.trim();
-            //processamento das possíveis saídas ao usuário, não lembro de o 0 é obrigatório
 
             switch (opcao){
 
@@ -129,7 +119,7 @@ public class tela01 {
                 case "0":
                 break;
 
-                default: 
+                default:
                     JOptionPane.showMessageDialog(null, "Opção inválida.");
             }
 

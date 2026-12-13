@@ -2,7 +2,7 @@ import javax.swing.JOptionPane;
 import java.util.Scanner;
 
 public class tela06 {
-    
+
     static void telaBlog() {
         JOptionPane.showMessageDialog(null, "BLOG INSTITUCIONAL\n\n"
 
@@ -15,5 +15,5 @@ public class tela06 {
                 + "Calendário público: a definir\n"
                 + "Próximos eventos: a definir");
     }
-    
+
 }

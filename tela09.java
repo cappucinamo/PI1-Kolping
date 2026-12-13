@@ -2,16 +2,14 @@ import javax.swing.JOptionPane;
 import java.util.Scanner;
 
 public class tela09 {
-    
-     static void telaLogin() {
 
-        // Se já está autenticado, volta para a Home
+     static void telaLogin() {
 
         if (logado) {
             JOptionPane.showMessageDialog(null, "Você já está autenticado.");
             return;
         }
- 
+
         String opcao = JOptionPane.showInputDialog("ACESSE A SUA CONTA OU CADASTRE-SE\n\n"
 
                 + "1 - Entrar\n"
@@ -19,11 +17,11 @@ public class tela09 {
                 + "3 - Perdeu sua senha?\n"
                 + "0 - Voltar\n\n"
                 + "Digite o número da opção:");
- 
+
         if (opcao == null) {
             return;
         }
- 
+
         switch (opcao.trim()) {
             case "1":
                 entrar();
@@ -46,13 +44,11 @@ public class tela09 {
         }
 
     }
- 
-    // Formulário login
 
     static void entrar() {
         String login = lerCampo("Nome de usuário ou e-mail:");
         String senha = lerCampo("Senha:");
- 
+
         String erros = "";
 
         if (login.isEmpty()) {
@@ -67,13 +63,11 @@ public class tela09 {
             JOptionPane.showMessageDialog(null, "Corrija os campos:\n\n" + erros);
             return;
         }
- 
-        // Para comparar textos em Java usamos equals (e não ==)
 
         if (login.equals(emailCadastrado) && senha.equals(senhaCadastrada)) {
 
             logado = true;
- 
+
             if (confirmar("Lembre-me neste computador?")) {
                 JOptionPane.showMessageDialog(null, "Login feito! Sessão mantida por período longo.");
             } else {
@@ -85,13 +79,11 @@ public class tela09 {
         }
 
     }
- 
-    // Formulário cadastro
 
     static void cadastrar() {
         String email = lerCampo("Endereço de e-mail:");
         String senha = lerCampo("Senha:");
- 
+
         String erros = "";
 
         if (!emailValido(email)) {
@@ -108,30 +100,28 @@ public class tela09 {
             JOptionPane.showMessageDialog(null, "Corrija os campos:\n\n" + erros);
             return;
         }
- 
+
         if (email.equals(emailCadastrado)) {
             JOptionPane.showMessageDialog(null, "Este e-mail já possui conta. Use a opção Entrar.");
             return;
         }
- 
+
         emailCadastrado = email;
         senhaCadastrada = senha;
-        logado = true; // autentica automaticamente
+        logado = true;
         JOptionPane.showMessageDialog(null, "Conta criada com sucesso!");
     }
- 
-    // Link extra "Perdeu sua senha?"
 
     static void recuperarSenha() {
         String email = lerCampo("Digite seu e-mail:");
- 
+
         if (!emailValido(email)) {
             JOptionPane.showMessageDialog(null, "Informe um e-mail válido.");
             return;
         }
 
     JOptionPane.showMessageDialog(null, "Se o e-mail existir, enviaremos um link de redefinição.");
-    
+
     }
 
 }

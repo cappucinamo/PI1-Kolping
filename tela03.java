@@ -17,7 +17,7 @@ public class tela03 {
                 + "desenvolvimento profissional, ambiental, cultural, religioso e comunitário.\n\n"
                 + "Valores\n"
                 + "Fé em Cristo, Solidariedade, Honestidade, Responsabilidade e Qualidade.");
- 
+
         JOptionPane.showMessageDialog(null, "DADOS DA INSTITUIÇÃO\n\n"
 
                 + "Razão social: Comunidade Kolping da Aldeia de Carapicuíba\n"
@@ -25,7 +25,7 @@ public class tela03 {
                 + "Área de atuação: Promoção da cidadania\n"
                 + "Fundação: 06/09/1981\n"
                 + "Responsável: Donato de Oliveira");
- 
+
         if (confirmar("Deseja ver como doar?")) {
             telaDoacao();
         }

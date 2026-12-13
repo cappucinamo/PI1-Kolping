@@ -8,16 +8,14 @@ public class tela07 {
 
                 + "Preencha o formulário para fazer parte da\n"
                 + "Comunidade Kolping da Aldeia de Carapicuíba.");
- 
+
         String nome = lerCampo("Nome:");
         String email = lerCampo("E-mail:");
         String area = lerCampo("Área de interesse:");
         String curriculo = lerCampo("Currículo (digite o nome do arquivo, ex.: curriculo.pdf):");
- 
-        // Validação: vamos juntando os erros em um texto
 
         String erros = "";
- 
+
         if (nome.isEmpty()) {
             erros = erros + "- Informe seu nome\n";
         }
@@ -38,14 +36,14 @@ public class tela07 {
                 erros = erros + "- Arquivo inválido (use PDF, DOC ou DOCX)\n";
             }
         }
- 
+
         if (!erros.isEmpty()) {
            JOptionPane.showMessageDialog(null, "Corrija os campos:\n\n" + erros);
-            return; // volta para a Home
+            return;
         }
- 
+
         JOptionPane.showMessageDialog(null, "Candidatura enviada com sucesso!\n\n"
-        
+
                 + "Nome: " + nome + "\n"
                 + "E-mail: " + email + "\n"
                 + "Área de interesse: " + area + "\n"

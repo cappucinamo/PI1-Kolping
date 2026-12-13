@@ -10,8 +10,6 @@ public class tela02 {
                 + "Texto institucional a definir (história, missão, valores e forma de atuação).\n\n"
                 + "Nossa atuação\n"
                 + "Texto a definir (áreas de atuação social, educacional e comunitária).");
- 
-        //Cursos
 
         if (confirmar("Cursos: lista e detalhes dos cursos oferecidos.\nDeseja ver os cursos?")) {
             telaCursos();
